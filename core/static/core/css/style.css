@@ -1,0 +1,46 @@
+@font-face {
+    font-family: "Vazir";
+    src: url(../fonts/vazir-font-v16.1.0/Vazir-Medium.woff2)
+}
+
+body {
+    background-color: #f5f7fb;
+    color: #1e293b;
+    font-family: "Vazir";
+}
+
+@media (hover: hover) {
+    .navbar-nav .nav-item .nav-link{
+        position: relative;
+    }
+    .navbar-nav .nav-item .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 3px;
+        background-color: #64748b;
+        transition: width .5s ease-in-out;
+    }
+    .navbar-nav .nav-item .nav-link:hover::after {
+        width: 100%;
+    }
+}
+
+@media (max-width: 767.98px) {
+    #sidebar {
+        background-color: #1e293b;
+    }
+    .navbar-nav .nav-item {
+        margin: 5px 0;
+        display: flex;
+        align-items: center;
+        background-color: #64748b;
+        height: 80px;
+        font-size: 18px;
+    }
+    .navbar-nav .nav-item .nav-link {
+        color: #f5f7fb;
+    }
+}

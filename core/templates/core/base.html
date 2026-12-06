@@ -1,0 +1,100 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="{% static 'core/bootstrap-5.3.7-dist/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-md bg-body-tertiary">
+            <div class="container">
+                <a class="navbar-brand" style="color:#2563eb;" href="#">Task Manager</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar"><span class="navbar-toggler-icon"></span></button>
+    
+                <div class="offcanvas offcanvas-end" id="sidebar">
+                    <div class="offcanvas-header d-md-none">
+                        <h5 class="offcanvas-title fs-4 text-white">Task Manager</h5>
+
+                        <button class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" type="button"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                    <ul class="navbar-nav ms-auto align-items-md-center">
+                        <li class="nav-item px-3">
+                            <a href="{% url 'home' %}" class="nav-link">
+                                Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item px-3">
+                            <a href="{% url 'tasks_list' %}" class="nav-link">
+                                Tasks
+                            </a>
+                        </li>
+
+                        {% if user.is_authenticated %}
+                            <li class="nav-item px-3">
+                                <span class="navbar-text">
+                                    {{ user.username }}
+                                </span>
+                            </li>
+
+                            <li class="nav-item px-3">
+                                <form method="post" action="{% url 'logout' %}">
+                                    {% csrf_token %}
+                                    <button type="submit"
+                                            class="btn btn-outline-danger btn-sm">
+                                        Logout
+                                    </button>
+                                </form>
+                            </li>
+                        {% else %}
+                            <li class="nav-item px-3">
+                                <a href="{% url 'login' %}" class="nav-link">
+                                    Login
+                                </a>
+                            </li>
+
+                            <li class="nav-item px-3">
+                                <a href="{% url 'register' %}" class="nav-link">
+                                    Register
+                                </a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                    </div>
+                </div>
+            </div>  
+        </nav>
+    </header>
+
+    <main class="py-3 card">
+        <div class="container py-3">
+            {% block content %}
+
+            {% endblock %}
+        </div>
+        <input type="text" id="search-input" placeholder="Search...">
+        <ul id="task-list" class="card-body p-3 ms-2"></ul>
+        <form action="post" class="task-form p-3 d-flex">
+            {% csrf_token %}
+            <label for="title"></label>
+            <input type="text" class="form-control" name="title" id="title" placeholder="Title...">
+            <button class="btn btn-info" id="btn_csrf" type="submit">Add</button>
+        </form>
+        <div id="pagination" class="d-flex gap-2"></div>
+        <div id="form-error"></div>
+    </main>
+
+    <footer class="mt-auto">
+        © Task Manager
+    </footer>
+
+    <script src="{% static 'core/bootstrap-5.3.7-dist/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'core/js/index.js' %}"></script>
+</body>
+</html>

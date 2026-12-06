@@ -1,0 +1,46 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Welcome, {{ request.user.username }} 👋</h1>
+
+<div class="row g-3">
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h4>Total Tasks</h4><p>{{ total_tasks }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h4>Completed</h4><p>{{ completed }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h4>Pending</h4><p>{{ pending }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h4 class="my-4">Recent Tasks</h4>
+    <div class="card">
+        <ul class="list-group">
+            {% for task in tasks%}
+            <li class="list-group-item d-flex justify-content-between"><span>{{ task.title }}</span><div class="d-flex gap-2"><span class="badge text-bg-{{ task.status_color }}">{{ task.status|capfirst }}</span><span class="badge text-bg-{{ task.priority_color }}">{{ task.priority|capfirst }}</span><a href="{% url 'task_edit' task.id %}"class="btn btn-sm btn-outline-primary">Edit</a><a href="{% url 'task_delete' task.id %}"class="btn btn-sm btn-outline-danger">Delete</a></div></li>
+            {% empty %}
+            <li class="list-group-item text-center text-muted py-4">
+                No tasks yet. Create your first task!
+            </li>
+            <l class="list-group-item text-center"><a href="{% url 'tasks_list' %}" class="text-center text-danger">My Tasks</a></l>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="text-center"><a href="{% url 'task_create' %}" class="btn btn-primary mt-5">Create New Task</a></div>
+
+{% endblock %}

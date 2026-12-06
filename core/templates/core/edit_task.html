@@ -1,0 +1,34 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+    <h1>Edit Task</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Title:</label>
+        {{ form.title }}
+
+        <label>Description:</label>
+        {{ form.description }}
+
+        <div class="row pt-2">
+            <div class="col-md-6 mb-3">
+                <label>Status:</label>
+                {{ form.status }}
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Priority:</label>
+                {{ form.priority }}
+            </div>
+        </div>
+
+        <label>Due date:</label>
+        {{ form.due_date }}
+
+        <button type="submit" class="btn btn-primary mt-3">
+            Save Changes
+        </button>
+    </form>
+{% endblock %}
